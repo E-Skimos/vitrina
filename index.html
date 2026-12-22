@@ -38,13 +38,13 @@ ol{padding-left:22px;margin-top:10px}li{padding:3px 0}
 <div class="seg" id="hs"></div><div id="hist"></div><div class="lg s m" id="lg"></div></section>
 <section aria-labelledby="h4"><h2 id="h4">Как идёт работа</h2><ol><li>Задача и требования</li><li>Макет экрана</li><li>Код и автотесты</li><li>Ревью и моя приёмка</li><li>Автоматическая выкладка на тестовый сайт</li></ol>
 <p class="m s" style="margin-top:16px">Исходный код закрыт: это коммерческий продукт. Если проект вам интересен, покажу экраны и процесс работы вживую.</p></section>
-<section aria-labelledby="h5"><h2 id="h5">Связаться</h2><p>Иван Макаров, Томск. Почта: <a class="mail" href="mailto:makarovis1980@gmail.com">makarovis1980@gmail.com</a></p></section>
+<section aria-labelledby="h5"><h2 id="h5">Связаться</h2><p>Иван Макаров. Почта: <a class="mail" href="mailto:makarovis1980@gmail.com">makarovis1980@gmail.com</a></p></section>
 </main><script src="data.js"></script><script>
 const D=window.DATA,$=i=>document.getElementById(i),N={front:'Фронтенд',back:'Бэкенд',engine:'Игровой движок',infra:'Инфраструктура',tests:'Тесты'};
 const f=n=>n.toLocaleString('ru-RU'),T=D.areas.reduce((s,a)=>s+a.lines,0),pc=n=>(n/T*100).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
-const dt=s=>new Date(s).toLocaleString('ru-RU',{timeZone:'Asia/Tomsk',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const dt=s=>new Date(s).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
 let open=null,sort='lines',dir=-1,topic='auth',withT=false;
-$('fresh').textContent=`Посчитано программой по коду проекта: ${dt(D.counted)}, время Томска`;
+$('fresh').textContent=`Посчитано программой по коду проекта: ${dt(D.counted)} (МСК)`;
 $('facts').innerHTML=[[f(T),'строк рабочего кода'],D.tests&&[f(D.tests.passed),'автотестов пройдено'],[f(D.testLines),'строк тестов']].filter(Boolean).map(([a,b])=>`<div><b>${a}</b><span class="m s">${b}</span></div>`).join('');
 function table(){
  $('bar').className='bar'+(open?' pick':'');

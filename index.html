@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Иван Макаров: Mafia AI PRO в цифрах</title>
+<style>
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(onest-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:Onest;font-weight:400 700;font-display:swap;src:url(onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--bg:#f6f4ef;--ink:#1d1b19;--mut:#625d56;--line:#d8d3c8;--soft:#ebe7de;--front:#a3263a;--back:#1f5c6b;--engine:#a8691a;--infra:#5d6470;--tests:#8b8579}
+@media(prefers-color-scheme:dark){:root{--bg:#171615;--ink:#f0ece4;--mut:#aaa398;--line:#393631;--soft:#242220;--front:#e0677a;--back:#5fb0c2;--engine:#dda04e;--infra:#a0a8b5;--tests:#8b8579}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:960px;margin:auto;padding:48px 24px 72px}h1{font-size:32px;line-height:1.2;font-weight:700}h2{font-size:21px;line-height:1.3;font-weight:600;margin-bottom:6px}
+p{max-width:66ch}.m{color:var(--mut)}.s{font-size:14px}header p{margin-top:12px}section{margin-top:48px}
+a{color:inherit;text-underline-offset:3px}.mail{display:inline-block;padding:10px 0;font-weight:600}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}:focus-visible{outline:2px solid var(--front);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:28px;padding:20px 0;border-block:1px solid var(--line)}.facts b{display:block;font-size:26px;line-height:1.2}
+.bar{display:flex;gap:2px;height:44px;margin:18px 0 10px}.bar button{min-width:14px;height:100%;transition:opacity .15s}.bar.pick button:not([aria-pressed=true]){opacity:.3}
+table{width:100%;border-collapse:collapse}th,td{padding:0 8px;text-align:right;border-bottom:1px solid var(--line);height:48px}th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:500;font-size:14px;color:var(--mut)}th button{min-height:44px;width:100%;text-align:inherit}th[aria-sort] button{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+td .r{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;font-weight:600}.d{width:12px;height:12px;flex:none}.ch{margin-left:auto;font-weight:400;color:var(--mut);font-size:14px}
+tr.sub td{color:var(--mut);height:40px;font-size:15px}tr.sub td:first-child{padding-left:22px}tr.tot td{font-weight:700;border-bottom:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.seg button{min-height:44px;padding:0 16px;border:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{background:var(--soft);padding:22px 24px}.pane p+p,.pane ul{margin-top:10px}.pane ul{list-style:none;padding:0}.pane li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:9px 0;border-top:1px solid var(--line)}
+.hb{display:grid;grid-template-columns:92px 1fr 72px;gap:12px;align-items:center;margin-top:12px}.hb div{display:flex;gap:1px;height:26px}.hb span:last-child{text-align:right}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}.lg span{display:flex;gap:7px;align-items:center}
+ol{padding-left:22px;margin-top:10px}li{padding:3px 0}
+@media(max-width:560px){.w{padding:28px 16px 48px}h1{font-size:26px}th,td{padding:0 5px;font-size:15px}.ch{display:none}th{font-size:13px;white-space:nowrap}td .r{gap:7px}th,td{padding:0 3px;font-size:14px}th:last-child,td:last-child{padding-right:0}.hb{grid-template-columns:70px 1fr 58px;gap:8px;font-size:14px}.pane{padding:18px 16px}.facts{gap:16px 28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="w">
+<header><h1>Mafia AI PRO: из чего сделан проект</h1>
+<p>Платформа для клубов игры «Мафия»: ведение партий, запись на вечера, кабинеты игроков и организаторов. Стадия: подготовка MVP, клиентов пока нет.</p>
+<p>Иван Макаров, основатель и владелец платформы. Ставлю задачи, принимаю результат и решаю, что выпускать. Код пишут ИИ-агенты.</p>
+<p class="m s" id="fresh"></p><div class="facts" id="facts"></div></header>
+<section aria-labelledby="h1"><h2 id="h1">Состав кода</h2><p class="m s">Нажмите на часть, чтобы раскрыть её. Нажмите на заголовок столбца, чтобы отсортировать.</p>
+<div class="bar" id="bar"></div><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+<p class="m s" style="margin-top:12px">Непустые строки рабочего кода, без тестов и готовых компонентов. Объём показывает масштаб, а не качество.</p></section>
+<section aria-labelledby="h2"><h2 id="h2">Авторизация и безопасность</h2><p class="m s">Эти темы проходят через несколько частей и уже учтены в таблице выше.</p>
+<div class="seg" id="seg"></div><div class="pane" id="pane" aria-live="polite"></div></section>
+<section aria-labelledby="h3"><h2 id="h3">Как рос код</h2><p class="m s">Строк на конец месяца, за последний месяц на дату подсчёта. С июля по октябрь активной разработки не было.</p>
+<div class="seg" id="hs"></div><div id="hist"></div><div class="lg s m" id="lg"></div></section>
+<section aria-labelledby="h4"><h2 id="h4">Как идёт работа</h2><ol><li>Задача и требования</li><li>Макет экрана</li><li>Код и автотесты</li><li>Ревью и моя приёмка</li><li>Автоматическая выкладка на тестовый сайт</li></ol>
+<p class="m s" style="margin-top:16px">Исходный код закрыт: это коммерческий продукт. Если проект вам интересен, покажу экраны и процесс работы вживую.</p></section>
+<section aria-labelledby="h5"><h2 id="h5">Связаться</h2><p>Иван Макаров, Томск. Почта: <a class="mail" href="mailto:makarovis1980@gmail.com">makarovis1980@gmail.com</a></p></section>
+</main><script src="data.js"></script><script>
+const D=window.DATA,$=i=>document.getElementById(i),N={front:'Фронтенд',back:'Бэкенд',engine:'Игровой движок',infra:'Инфраструктура',tests:'Тесты'};
+const f=n=>n.toLocaleString('ru-RU'),T=D.areas.reduce((s,a)=>s+a.lines,0),pc=n=>(n/T*100).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%';
+const dt=s=>new Date(s).toLocaleString('ru-RU',{timeZone:'Asia/Tomsk',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let open=null,sort='lines',dir=-1,topic='auth',withT=false;
+$('fresh').textContent=`Посчитано программой по коду проекта: ${dt(D.counted)}, время Томска`;
+$('facts').innerHTML=[[f(T),'строк рабочего кода'],D.tests&&[f(D.tests.passed),'автотестов пройдено'],[f(D.testLines),'строк тестов']].filter(Boolean).map(([a,b])=>`<div><b>${a}</b><span class="m s">${b}</span></div>`).join('');
+function table(){
+ $('bar').className='bar'+(open?' pick':'');
+ $('bar').innerHTML=D.areas.map(a=>`<button data-a="${a.id}" aria-pressed="${open===a.id}" aria-label="${N[a.id]}: ${pc(a.lines)}" title="${N[a.id]}: ${pc(a.lines)}" style="flex:${a.lines} 0 0;background:var(--${a.id})"></button>`).join('');
+ $('th').innerHTML=[['name','Часть'],['lines','Строк'],['share','Доля'],['files','Файлов']].map(([k,l])=>`<th scope="col" ${sort===k?`aria-sort="${dir<0?'descending':'ascending'}"`:''}><button data-s="${k}">${l}${sort===k?(dir<0?' ↓':' ↑'):''}</button></th>`).join('');
+ const v=(x)=>sort==='name'?(x.name||N[x.id]):sort==='files'?x.files:x.lines,c=(a,b)=>dir*(sort==='name'?v(a).localeCompare(v(b),'ru'):v(a)-v(b));
+ $('tb').innerHTML=[...D.areas].sort(c).map(a=>`<tr><td><button class="r" data-a="${a.id}" aria-expanded="${open===a.id}"><i class="d" style="background:var(--${a.id})"></i>${N[a.id]}<span class="ch">${open===a.id?'Свернуть':'Раскрыть'}</span></button></td><td>${f(a.lines)}</td><td>${pc(a.lines)}</td><td>${a.files}</td></tr>`+(open===a.id?[...a.parts].sort(c).map(p=>`<tr class="sub"><td>${p.name}</td><td>${f(p.lines)}</td><td>${pc(p.lines)}</td><td>${p.files}</td></tr>`).join(''):'')).join('')+`<tr class="tot"><td>Всего</td><td>${f(T)}</td><td>100%</td><td>${D.areas.reduce((s,a)=>s+a.files,0)}</td></tr>`;}
+const P={auth:['Авторизация',[['Почта','код и пароль'],['MAX','реализован в коде'],['СМС','подключается'],['Роли','игрок, ведущий, организатор, администратор'],['Приглашения','по ролям']]],sec:['Безопасность',[['Соединение','HTTPS'],['Нагрузка','лимиты запросов'],['Доступ','проверка прав на сервере'],['Пароли','хранится только хеш, не сам пароль'],['Секреты','автопоиск забытых ключей в коде']]]};
+function pane(){$('seg').innerHTML=Object.keys(P).map(k=>`<button data-t="${k}" aria-pressed="${topic===k}">${P[k][0]}</button>`).join('');const x=D.cross[topic];
+ $('pane').innerHTML=`<p><b>${f(x.lines)} строк, ${pc(x.lines)} рабочего кода</b>, файлов: ${x.files}</p><ul>${P[topic][1].map(([a,b])=>`<li><span>${a}</span><span class="m">${b}</span></li>`).join('')}</ul>`;}
+function hist(){const K=['front','back','engine','infra',...(withT?['tests']:[])],sum=h=>K.reduce((s,k)=>s+h[k],0),mx=Math.max(...D.history.map(sum));
+ $('hs').innerHTML=[[0,'Рабочий код'],[1,'Вместе с тестами']].map(([v,l])=>`<button data-h="${v}" aria-pressed="${withT==v}">${l}</button>`).join('');
+ $('hist').innerHTML=D.history.map(h=>`<div class="hb"><span>${new Date(h.month+'-15').toLocaleString('ru-RU',{month:'long'})}</span><div>${K.map(k=>`<i title="${N[k]}: ${f(h[k])}" style="width:${h[k]/mx*100}%;background:var(--${k})"></i>`).join('')}</div><span>${f(sum(h))}</span></div>`).join('');
+ $('lg').innerHTML=K.map(k=>`<span><i class="d" style="background:var(--${k})"></i>${N[k]}</span>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,q=['a','s','t','h'].find(k=>k in d),box=b.closest('#bar,#tb,#th,#seg,#hs').id;
+ if(q==='a'){open=open===d.a?null:d.a;table()}else if(q==='s'){dir=sort===d.s?-dir:(d.s==='name'?1:-1);sort=d.s;table()}else if(q==='t'){topic=d.t;pane()}else{withT=d.h==='1';hist()}
+ document.querySelector(`#${box} [data-${q}="${d[q]}"]`)?.focus()});
+table();pane();hist();
+</script></body></html>
